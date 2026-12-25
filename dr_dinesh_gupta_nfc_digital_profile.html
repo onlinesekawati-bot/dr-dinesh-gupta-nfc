@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Dinesh Gupta | The Bagman of India — NFC Digital Profile</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- QRCode.js CDN for crisp scannable QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#F5F0E6',
+                        charcoal: '#111111',
+                        olive: {
+                            DEFAULT: '#2E4A36',
+                            light: '#3E6148',
+                            soft: '#EAF0EC'
+                        },
+                        borderWarm: '#E0D8C8',
+                        gold: '#B69156'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle organic woven canvas background texture */
+        body {
+            background-color: #F5F0E6;
+            background-image: 
+                radial-gradient(rgba(17, 17, 17, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(46, 74, 54, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            color: #111111;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Smooth fade transition for tabs */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast notification transition */
+        #toast {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate(-50%, 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CCB8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-8 sm:px-4 font-sans antialiased">
+
+    <!-- Main Mobile-First NFC Card Container -->
+    <main class="w-full max-w-md bg-white sm:rounded-[2rem] shadow-2xl shadow-stone-900/10 border border-borderWarm overflow-hidden flex flex-col min-h-screen sm:min-h-0">
+        
+        <!-- 1. Profile Header Card -->
+        <header class="relative bg-white pt-8 pb-6 px-6 text-center border-b border-borderWarm/70">
+            <!-- Top Eco-Leaf Subtle Accent Banner -->
+            <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-olive/10 via-canvas/40 to-transparent pointer-events-none"></div>
+
+            <!-- Top Utility Row (NFC Indicator & QR Trigger) -->
+            <div class="relative flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-olive-soft text-olive text-[11px] font-semibold tracking-wide uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-olive animate-pulse"></span>
+                    NFC Profile
+                </span>
+                <button onclick="openQRModal()" aria-label="Show QR Code" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas hover:bg-borderWarm/60 text-charcoal text-xs font-medium transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm0 4h2v2h-2v-2zm2-2h2v2h-2v-2zm-4-2h2v2h-2v-2z"/>
+                    </svg>
+                    QR Code
+                </button>
+            </div>
+
+            <!-- Circular Monogram / Avatar Emblem -->
+            <div class="relative mx-auto w-28 h-28 rounded-full bg-charcoal p-1 shadow-lg ring-4 ring-canvas flex items-center justify-center mb-4">
+                <div class="w-full h-full rounded-full border border-gold/40 bg-gradient-to-br from-[#1C1C1C] to-olive flex flex-col items-center justify-center text-canvas relative overflow-hidden">
+                    <!-- Minimalist Tote Bag / Leaf SVG -->
+                    <svg class="w-10 h-10 text-gold mb-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                        <!-- Subtle Leaf inside bag -->
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 17c2.2-1.2 3-3.2 2.5-5-1.8-.5-3.8.3-5 2.5 1.2.8 2 1.8 2.5 2.5z" class="text-olive-soft" fill="currentColor" fill-opacity="0.25"/>
+                    </svg>
+                    <span class="font-serif text-xs font-bold tracking-widest text-canvas/90">DG</span>
+                </div>
+            </div>
+
+            <!-- Name & Verified Badge -->
+            <div class="flex items-center justify-center gap-1.5 mb-1">
+                <h1 class="font-serif text-2xl sm:text-[26px] font-bold text-charcoal tracking-tight">Dr. Dinesh Gupta</h1>
+                <span title="Verified Executive Profile" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-olive text-white shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </span>
+            </div>
+
+            <!-- Title & Organization -->
+            <p class="text-sm font-semibold text-olive mb-2">
+                The Bagman of India <span class="text-borderWarm mx-1">|</span> President, Sekawati Impex
+            </p>
+
+            <!-- Tagline -->
+            <p class="text-xs text-stone-600 max-w-xs mx-auto leading-relaxed mb-6">
+                Pioneer in Eco-Friendly &amp; GOTS-Certified Organic Cotton Bags (1.5+ Billion Bags Manufactured)
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="downloadVCard()" class="flex-1 inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-olive text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                    </svg>
+                    Save Contact (vCard)
+                </button>
+                <button onclick="shareProfile()" aria-label="Share Profile" class="inline-flex items-center justify-center gap-1.5 bg-canvas hover:bg-borderWarm/70 text-charcoal font-semibold text-sm py-3.5 px-4 rounded-xl border border-borderWarm transition-all active:scale-[0.98] cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                    Share
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. Key Impact Stats Bar -->
+        <section class="grid grid-cols-3 divide-x divide-borderWarm bg-canvas/50 border-b border-borderWarm text-center py-3.5">
+            <div class="px-2">
+                <div class="font-serif text-lg font-bold text-charcoal leading-tight">1.5B+</div>
+                <div class="text-[10px] font-medium text-stone-500 uppercase tracking-wider mt-0.5">Bags Produced</div>
+            </div>
+            <div class="px-2">
+                <div class="font-serif text-lg font-bold text-charcoal leading-tight">30,000+</div>
+                <div class="text-[10px] font-medium text-stone-500 uppercase tracking-wider mt-0.5">Daily Capacity</div>
+            </div>
+            <div class="px-2">
+                <div class="font-serif text-lg font-bold text-charcoal leading-tight">Since 1991</div>
+                <div class="text-[10px] font-medium text-stone-500 uppercase tracking-wider mt-0.5">30+ Yrs Legacy</div>
+            </div>
+        </section>
+
+        <!-- 3. Quick-Action Tap Grid (One-Tap Connect) -->
+        <section class="p-5 bg-white">
+            <h2 class="text-[11px] font-bold text-stone-400 uppercase tracking-widest mb-3 px-1">Quick Connect</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- Call Direct -->
+                <a href="tel:+919829010564" class="group flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-lg bg-olive text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-charcoal">Call Direct</div>
+                        <div class="text-[11px] text-stone-500 truncate">+91 98290 10564</div>
+                    </div>
+                </a>
+
+                <!-- WhatsApp Business -->
+                <a href="https://wa.me/919829010564" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-charcoal">WhatsApp</div>
+                        <div class="text-[11px] text-stone-500 truncate">Business Chat</div>
+                    </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:Info@sekawati.com" class="group flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-lg bg-charcoal text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-charcoal">Email</div>
+                        <div class="text-[11px] text-stone-500 truncate">Info@sekawati.com</div>
+                    </div>
+                </a>
+
+                <!-- Primary Website -->
+                <a href="https://www.sekawati.com" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="w-9 h-9 rounded-lg bg-gold text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-charcoal">Website</div>
+                        <div class="text-[11px] text-stone-500 truncate">sekawati.com</div>
+                    </div>
+                </a>
+
+                <!-- Secondary Website (Full Width) -->
+                <a href="https://www.sekawatibags.com" target="_blank" rel="noopener noreferrer" class="col-span-2 group flex items-center justify-between p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-lg bg-olive-light text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-charcoal">Global Bags Catalog</div>
+                            <div class="text-[11px] text-stone-500 truncate">www.sekawatibags.com</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-stone-400 group-hover:text-olive transition-colors shrink-0 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+
+                <!-- Head Office / Location Directions (Full Width) -->
+                <a href="https://maps.google.com/?q=G-82+Garment+Zone+Sitapura+Industrial+Area+Tonk+Road+Jaipur+302022+Rajasthan+India" target="_blank" rel="noopener noreferrer" class="col-span-2 group flex items-center justify-between p-3 rounded-xl border border-borderWarm bg-canvas/30 hover:bg-olive-soft hover:border-olive/40 transition-all active:scale-[0.98]">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-lg bg-stone-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-charcoal">Head Office &amp; Manufacturing Unit</div>
+                            <div class="text-[11px] text-stone-500 leading-snug">G-82, Garment Zone, Sitapura Industrial Area, Tonk Road, Jaipur – 302022, India</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-stone-400 group-hover:text-olive transition-colors shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. Interactive Tabbed Content Section -->
+        <section class="px-5 pb-6 bg-white flex-1">
+            <!-- Tab Buttons -->
+            <div class="flex p-1 rounded-xl bg-canvas border border-borderWarm mb-4">
+                <button onclick="switchTab('bio')" id="tab-btn-bio" class="tab-btn flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-charcoal shadow-sm transition-all cursor-pointer">
+                    About
+                </button>
+                <button onclick="switchTab('products')" id="tab-btn-products" class="tab-btn flex-1 py-2 text-xs font-semibold rounded-lg text-stone-600 hover:text-charcoal transition-all cursor-pointer">
+                    Products
+                </button>
+                <button onclick="switchTab('certs')" id="tab-btn-certs" class="tab-btn flex-1 py-2 text-xs font-semibold rounded-lg text-stone-600 hover:text-charcoal transition-all cursor-pointer">
+                    Certifications
+                </button>
+            </div>
+
+            <!-- Tab 1: About & Milestones -->
+            <div id="tab-bio" class="tab-panel active space-y-4">
+                <blockquote class="p-4 rounded-xl bg-olive-soft border-l-4 border-olive text-olive">
+                    <p class="font-serif italic text-sm leading-relaxed font-medium">
+                        “Replacing Single-Use Plastic with Sustainable Innovation Since 1991.”
+                    </p>
+                </blockquote>
+
+                <p class="text-xs text-stone-600 leading-relaxed">
+                    <strong class="text-charcoal">Dr. Dinesh Gupta</strong>, widely recognized as <strong class="text-charcoal">“The Bagman of India”</strong>, is the President of <strong class="text-charcoal">Sekawati Impex</strong> (Jaipur). Operating across <strong class="text-charcoal">1,00,000+ sq. ft.</strong> of social-compliant manufacturing facilities, he has delivered over 1.5 billion eco-friendly cotton and canvas bags globally.
+                </p>
+
+                <div>
+                    <h3 class="text-[11px] font-bold text-stone-400 uppercase tracking-widest mb-2.5">Awards &amp; Recognition</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5 text-xs text-stone-700 bg-canvas/40 p-2.5 rounded-lg border border-borderWarm/60">
+                            <span class="text-gold text-sm leading-none mt-0.5">★</span>
+                            <span>Featured in <strong>Forbes India</strong> (“The Indian Bagman”)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-stone-700 bg-canvas/40 p-2.5 rounded-lg border border-borderWarm/60">
+                            <span class="text-gold text-sm leading-none mt-0.5">★</span>
+                            <span><strong>Bharat Gaurav Award</strong> &amp; <strong>Rajasthan Gaurav Award</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-stone-700 bg-canvas/40 p-2.5 rounded-lg border border-borderWarm/60">
+                            <span class="text-gold text-sm leading-none mt-0.5">★</span>
+                            <span><strong>Quality Mark Trust Award</strong> for Manufacturing Excellence</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 2: Product Portfolio -->
+            <div id="tab-products" class="tab-panel space-y-4">
+                <div class="space-y-2.5">
+                    <div class="p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                        <h4 class="text-xs font-bold text-charcoal mb-0.5">590 GSM Organic Cotton Canvas</h4>
+                        <p class="text-[11px] text-stone-500">High-density beach totes, heavy-duty shoppers &amp; luxury retail bags.</p>
+                    </div>
+                    <div class="p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                        <h4 class="text-xs font-bold text-charcoal mb-0.5">Quilted &amp; Waxed Canvas Range</h4>
+                        <p class="text-[11px] text-stone-500">Quilted organic totes, waxed canvas shopping bags &amp; baby nappy bags.</p>
+                    </div>
+                    <div class="p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                        <h4 class="text-xs font-bold text-charcoal mb-0.5">GOTS-Certified Promotional Bags</h4>
+                        <p class="text-[11px] text-stone-500">Custom-printed cotton grocery, event, trade-show &amp; drawstring bags.</p>
+                    </div>
+                    <div class="p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                        <h4 class="text-xs font-bold text-charcoal mb-0.5">Jute &amp; Home Organizers</h4>
+                        <p class="text-[11px] text-stone-500">Reusable jute bags, bread drawstring bags &amp; multi-pocket hanging organizers.</p>
+                    </div>
+                </div>
+
+                <!-- B2B & Retail Storefronts -->
+                <div>
+                    <h3 class="text-[11px] font-bold text-stone-400 uppercase tracking-widest mb-2.5">B2B &amp; Retail Storefronts</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://www.indiamart.com/sekawati" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-olive-soft text-olive hover:bg-olive hover:text-white text-[11px] font-semibold transition">IndiaMART</a>
+                        <a href="https://www.etsy.com/shop/sekawati" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-canvas border border-borderWarm text-charcoal hover:bg-charcoal hover:text-white text-[11px] font-semibold transition">Etsy (@sekawati)</a>
+                        <span class="px-3 py-1.5 rounded-lg bg-canvas border border-borderWarm text-stone-700 text-[11px] font-semibold">Amazon</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-canvas border border-borderWarm text-stone-700 text-[11px] font-semibold">Myntra</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-canvas border border-borderWarm text-stone-700 text-[11px] font-semibold">Go4WorldBusiness</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Certifications -->
+            <div id="tab-certs" class="tab-panel space-y-2.5">
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                    <div class="w-9 h-9 rounded-full bg-olive/10 text-olive flex items-center justify-center font-bold text-xs shrink-0">★</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-charcoal">Govt. Recognised Star Export House</h4>
+                        <p class="text-[11px] text-stone-500">Ministry of Commerce &amp; Industry, India</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                    <div class="w-9 h-9 rounded-full bg-olive/10 text-olive flex items-center justify-center font-bold text-[10px] shrink-0">GOTS</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-charcoal">Global Organic Textile Standard</h4>
+                        <p class="text-[11px] text-stone-500">Certified organic cotton processing &amp; sourcing</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                    <div class="w-9 h-9 rounded-full bg-olive/10 text-olive flex items-center justify-center font-bold text-[10px] shrink-0">GRS</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-charcoal">Global Recycled Standard</h4>
+                        <p class="text-[11px] text-stone-500">Verified recycled content &amp; responsible practices</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                    <div class="w-9 h-9 rounded-full bg-olive/10 text-olive flex items-center justify-center font-bold text-[10px] shrink-0">ISO</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-charcoal">ISO 9001:2015 Certified</h4>
+                        <p class="text-[11px] text-stone-500">Quality Management System excellence</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-borderWarm bg-canvas/30">
+                    <div class="w-9 h-9 rounded-full bg-olive/10 text-olive flex items-center justify-center font-bold text-[9px] shrink-0">SEDEX</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-charcoal">Sedex Certified</h4>
+                        <p class="text-[11px] text-stone-500">Ethical trade &amp; social-compliant manufacturing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Footer -->
+        <footer class="bg-canvas/60 border-t border-borderWarm py-4 px-5 text-center">
+            <p class="text-[11px] font-semibold text-charcoal">Sekawati Impex • Jaipur, Rajasthan, India</p>
+            <p class="text-[10px] text-stone-500 mt-0.5">Crafted for Sustainable Global Trade</p>
+        </footer>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4" onclick="closeQRModal(event)">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl border border-borderWarm relative" onclick="event.stopPropagation()">
+            <button onclick="closeQRModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-canvas hover:bg-borderWarm flex items-center justify-center text-charcoal cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <h3 class="font-serif text-lg font-bold text-charcoal mb-1">Scan to Connect</h3>
+            <p class="text-xs text-stone-500 mb-4">Dr. Dinesh Gupta — Bagman of India</p>
+            <div class="mx-auto p-3 rounded-2xl bg-canvas border border-borderWarm inline-flex items-center justify-center mb-4">
+                <div id="qrcode"></div>
+            </div>
+            <p class="text-[11px] text-stone-500">Point your phone camera to open this NFC digital profile.</p>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-50 bg-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        // Dynamic vCard (.vcf) Generator & Downloader
+        function downloadVCard() {
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Gupta;Dinesh;;Dr.;',
+                'FN:Dr. Dinesh Gupta (Bagman of India)',
+                'ORG:Sekawati Impex',
+                'TITLE:President | The Bagman of India',
+                'TEL;TYPE=WORK,VOICE:+919829010564',
+                'EMAIL;TYPE=PREF,INTERNET:Info@sekawati.com',
+                'URL:https://www.sekawati.com',
+                'URL:https://www.sekawatibags.com',
+                'ADR;TYPE=WORK:;;G-82, Garment Zone, Sitapura Industrial Area, Tonk Road;Jaipur;Rajasthan;302022;India',
+                'NOTE:The Bagman of India | Manufacturer & Exporter of GOTS-Certified Organic Cotton & Canvas Bags (1.5B+ Bags Produced)',
+                'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dr_Dinesh_Gupta_Sekawati_Impex.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Contact card (.vcf) saved!');
+        }
+
+        // Share Profile via Web Share API or Clipboard Fallback
+        function shareProfile() {
+            const shareData = {
+                title: 'Dr. Dinesh Gupta | The Bagman of India',
+                text: 'Connect with Dr. Dinesh Gupta (President, Sekawati Impex) — Pioneer in GOTS-Certified Organic Cotton Bags.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = window.location.href;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Profile link copied to clipboard!');
+            }
+        }
+
+        // Interactive Tab Switcher
+        function switchTab(tabName) {
+            // Update tab panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Update tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+                btn.classList.add('text-stone-600');
+            });
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            activeBtn.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+            activeBtn.classList.remove('text-stone-600');
+        }
+
+        // QR Code Modal Logic
+        let qrGenerated = false;
+        function openQRModal() {
+            const modal = document.getElementById('qrModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!qrGenerated) {
+                new QRCode(document.getElementById('qrcode'), {
+                    text: window.location.href || 'https://www.sekawati.com',
+                    width: 170,
+                    height: 170,
+                    colorDark: '#111111',
+                    colorLight: '#F5F0E6',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                qrGenerated = true;
+            }
+        }
+
+        function closeQRModal(event) {
+            const modal = document.getElementById('qrModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
